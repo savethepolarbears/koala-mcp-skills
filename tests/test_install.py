@@ -64,6 +64,16 @@ class InstallerTests(unittest.TestCase):
   self.assertEqual(len(installer.HUBS),5)
  def test_antigravity_current_documented_path(self):
   self.assertEqual(installer.TARGETS['antigravity'],'.gemini/config/skills')
+ def test_opencode_install_is_owned_and_repeatable(self):
+  self.assertEqual(installer.TARGETS['opencode'],'.config/opencode/skills')
+  args=(ROOT,self.home,['opencode'])
+  installer.install(*args,profile='all',apply=True)
+  target=self.home/'.config/opencode/skills/koala-content-decay'
+  marker=json.loads((target/installer.MANIFEST).read_text())
+  self.assertEqual(marker['owner'],installer.OWNER)
+  result=installer.install(*args,profile='all')
+  self.assertEqual(len(result['actions']),26)
+  self.assertTrue(all(action['operation']=='unchanged' for action in result['actions']))
  def test_generated_bytecode_does_not_block_clean_uninstall(self):
   self.run_install(apply=True);cache=self.home/'.agents/skills/koala-budget/__pycache__';cache.mkdir();(cache/'test.pyc').write_bytes(b'cache')
   self.run_install(apply=True,uninstall=True)

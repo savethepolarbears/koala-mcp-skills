@@ -7,7 +7,9 @@
     {
       "name": "koala-mcp-skills",
       "source": "./",
-      "description": "Evidence-first Koala MCP workflows with bounded loops, budget checks and publication-aware approvals."
+      "description": "Run SEO audits, content research, internal linking, and KoalaWriter workflows with 26 Agent Skills for Koala AI MCP.",
+      "category": "Productivity"
     }
-  ]
+  ],
+  "description": "Run SEO audits, content research, internal linking, and KoalaWriter workflows with 26 Agent Skills for Koala AI MCP."
 }

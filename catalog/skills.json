@@ -91,7 +91,7 @@
     {
       "name": "koala-content-decay",
       "title": "First-party content decay investigation",
-      "description": "Use when pages lose clicks or impressions, rankings stall, or a publisher asks what declined over a comparable reporting period.",
+      "description": "Use when Google Search Console shows declining organic clicks, impressions, or rankings. Compare complete reporting periods, identify affected pages, and prioritize content refreshes.",
       "tools": [
         "get_gsc_search_performance",
         "get_gsc_top_pages",
@@ -181,7 +181,7 @@
     {
       "name": "koala-queue-operations",
       "title": "Queue recovery and safe resumption",
-      "description": "Use when Koala writing appears stuck, an article ID was lost, a connection ended while generating, or duplicate jobs may have been queued.",
+      "description": "Use to recover, inspect, or reconcile an existing KoalaWriter article job, especially after a timeout or disconnect. Check its queue state before considering another request.",
       "tools": [
         "get_usage",
         "list_recent_articles",
@@ -223,7 +223,7 @@
     {
       "name": "koala-internal-links",
       "title": "Internal-link opportunity map",
-      "description": "Use when finding relevant internal links, mapping topic clusters, or proposing links to support an existing article.",
+      "description": "Use to find and prioritize internal link opportunities for an existing page, suggest relevant anchor text, and flag weak or redundant links before editing.",
       "tools": [
         "get_usage",
         "get_sitemap",

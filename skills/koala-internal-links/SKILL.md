@@ -1,6 +1,6 @@
 ---
 name: koala-internal-links
-description: "Use when finding relevant internal links, mapping topic clusters, or proposing links to support an existing article."
+description: "Use to find and prioritize internal link opportunities for an existing page, suggest relevant anchor text, and flag weak or redundant links before editing."
 license: MIT
 ---
 

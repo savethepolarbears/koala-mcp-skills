@@ -30,11 +30,12 @@ Selected installations also include `koala-core`. Each workflow nevertheless has
 | Antigravity (App Store) | `--agent antigravity-app` | `~/.gemini/antigravity/skills/` |
 | Codex (Store) | `--agent codex-store` | `~/.codex/skills/` |
 | Cursor | `--agent cursor` | `~/.cursor/skills/` |
+| OpenCode | `--agent opencode` | `~/.config/opencode/skills/` |
 
-To install across all agent hubs simultaneously in a single command:
+The `--all-hubs` shortcut installs to the five Codex, Claude Code, and Antigravity stores. Add `--agent opencode` explicitly to include OpenCode:
 
 ```bash
-python3 scripts/install.py --all-hubs --profile all --apply
+python3 scripts/install.py --all-hubs --agent opencode --profile all --apply
 ```
 
 Antigravity’s official docs use `~/.gemini/config/skills/` for global discovery and `~/.gemini/antigravity/skills/` for the app store. Check the documentation for the product/version you actually use. `--home /path/to/isolated-home` safely redirects the installer for testing. No shell startup files are changed. Do not run with sudo.
@@ -53,14 +54,22 @@ python3 scripts/install.py --agent codex --profile all --uninstall --apply
 
 Uninstalling selected `--skill` entries does not automatically remove the core. Uninstall does not delete private ledgers, user records, OAuth grants or an existing MCP connection. A Vercel Skills CLI installation must be managed with that CLI, not this installer.
 
-### Vercel Skills CLI alternative
+### Resolve an install conflict
+
+A `Foreign skill directory` error means the destination has no ownership marker for this installer. The preview stops before any skill is copied. Check which installer or repository owns the existing skill. If you need both versions, preserve the original under its current manager and use a project-scoped install or a namespaced plugin in a compatible host. For a replacement in the same skill directory, first back up the original outside all client skill roots and use its owning manager to remove or relocate it. Preview again before applying. The installer must be run from the clone or extracted release, or invoked with an absolute path to `scripts/install.py`.
+
+### Vercel Skills CLI
 
 ```bash
-npx skills add . --list
-npx skills add . --global --agent codex claude-code --skill '*' --copy
+npx skills add savethepolarbears/koala-mcp-skills --list
+npx skills add savethepolarbears/koala-mcp-skills --agent opencode --skill koala-content-decay --copy
 ```
 
-The command is documented by the upstream CLI; it was not executed in the build environment. It can download a package. After publishing a public GitHub fork, replace `.` with the actual repository URL or `owner/repo`. No nonexistent public repository is advertised here.
+The first command lists the public repository's skills. The second installs one skill in the current project. Add `--global` only for a user-wide install. Use the Skills CLI to manage copies it installs. The CLI can download a third-party package and uses genuine installs for aggregate discovery on [skills.sh](https://www.skills.sh/docs/faq).
+
+## Verify a GitHub release download
+
+Download the ZIP and matching `.zip.sha256` from [GitHub Releases](https://github.com/savethepolarbears/koala-mcp-skills/releases) into the same directory. Run `shasum -a 256 -c FILE.zip.sha256` with the downloaded filename, then extract the ZIP. Inside it, `shasum -a 256 -c MANIFEST.sha256` verifies the packaged files. The release notes identify the source commit and verification scope.
 
 ## Claude Code plugin path
 
@@ -82,9 +91,10 @@ For hosts with local marketplace support, add this repository root through the h
 
 ```bash
 codex plugin marketplace add .
+codex plugin add koala-mcp-skills@koala-mcp-skills
 ```
 
-Then select this plugin in the host’s available-plugin UI/flow. Availability differs by client surface; this package has not been submitted to the public OpenAI directory. No technical app ID or cloud registration is fabricated. Prefer global copied skills when your host does not expose local marketplace installation.
+You can also select the plugin in the host’s available-plugin UI. Availability differs by client surface; this package has not been submitted to the public OpenAI directory. No technical app ID or cloud registration is fabricated. Prefer global copied skills when your host does not expose local marketplace installation.
 
 ## Connect the actual MCP server
 
@@ -103,7 +113,16 @@ claude mcp add --transport http koala-ai --scope user https://koala.sh/api/mcp
 Run `/mcp` in an active session to authorize via OAuth.
 
 ### Google Antigravity & Gemini CLI
-Add to `~/.gemini/antigravity/mcp_config.json` (or use the repository's `.agents/mcp_config.json`):
+
+Antigravity can also install the local plugin from an extracted release or a clean clone:
+
+```bash
+agy plugin validate .
+agy plugin install .
+agy plugin list
+```
+
+Antigravity versions that load the Agent Plugins format can use the bundled `mcp.json`. Reuse any existing Koala connection before adding a second server entry. For a separate connection, add to `~/.gemini/antigravity/mcp_config.json` (or use the repository's `.agents/mcp_config.json`):
 ```json
 {
   "mcpServers": {
@@ -113,6 +132,24 @@ Add to `~/.gemini/antigravity/mcp_config.json` (or use the repository's `.agents
   }
 }
 ```
+
+### OpenCode
+
+Install the Agent Skills with the Python installer or Skills CLI above. If you already have a Koala MCP connection, reuse it. Otherwise, merge the server entry below into the `mcp` object of your OpenCode configuration:
+
+```json
+{
+  "mcp": {
+    "koala-ai": {
+      "type": "remote",
+      "url": "https://koala.sh/api/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+Use OpenCode’s [MCP authorization flow](https://opencode.ai/docs/mcp-servers/) and check that the Koala tools you need are available.
 
 ### Cursor IDE
 Add to `.cursor/mcp.json` (already pre-configured in this repository):
@@ -130,9 +167,9 @@ Use the client’s browser OAuth flow, not pasted API keys or bearer tokens. Oth
 
 Start with `get_usage`, then only the brand and research capabilities required for your task. Brand DNA and a connected Google property are separate prerequisites for brand/Google workflows. Standalone article reading and creation do not require Brand DNA, although creation has its own action permission.
 
-### Beta eligibility discrepancy
+### Koala account access
 
-The supplied beta inventory says MCP is included in all paid plans. The live Koala MCP landing page observed during the review instead described Professional-and-above beta access with beta opt-in; other Koala pages were not fully consistent. Do not treat either wording as a permanent entitlement. Check the current Koala account/connection screen and current official help. The skills fail closed on missing capabilities and do not encode a universal plan-tier gate.
+Koala currently documents MCP access on paid plans. The repository catalogue records the 62 tool definitions reviewed on October 1, 2026. Inspect the current server definitions and your account permissions before starting a workflow. See [Koala MCP](https://koala.sh/mcp) for current access details and [Koala REST API docs](https://koala.sh/pages/api-docs) for API-key integrations.
 
 ## Acceptance checklist
 

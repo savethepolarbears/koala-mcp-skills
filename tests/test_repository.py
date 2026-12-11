@@ -36,6 +36,20 @@ class RepositoryTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d)/'repo';root.mkdir();(root/'README.md').symlink_to(ROOT/'README.md')
    with self.assertRaises(ValueError):package.distribution_files(root)
+ def test_package_excludes_local_agents_skills_and_sqlite_sidecars(self):
+  package=load('package')
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d)/'repo'
+   files=['.agents/mcp_config.json','.agents/plugins/marketplace.json','docs/install.md',
+          '.agents/skills/local/SKILL.md','docs/run.sqlite-wal','docs/run.sqlite3-shm',
+          'docs/run.db-journal','docs/ARCHIVE.DB-WAL','docs/extensionless-wal']
+   for name in files:
+    path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('synthetic')
+   (root/'.agents/skills/local-link').symlink_to(root/'docs',target_is_directory=True)
+   archive=Path(d)/'release.zip'
+   package.build(root,archive)
+   with zipfile.ZipFile(archive) as z:
+    self.assertEqual(set(z.namelist()),{'koala-mcp-skills/'+name for name in files[:3]+['MANIFEST.sha256']})
  def test_source_has_no_network_transport(self):
   core=ROOT/'skills/koala-core/scripts/koala_ops'
   for path in core.glob('*.py'):

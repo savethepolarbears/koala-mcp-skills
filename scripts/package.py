@@ -6,9 +6,12 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 TOP_FILES={'README.md','LICENSE','CHANGELOG.md','CONTRIBUTING.md','SECURITY.md','AGENTS.md',
-           '.gitignore','.gitattributes','plugin.json','mcp.json','.mcp.json'}
-TOP_DIRS={'skills','scripts','tests','catalog','examples','benchmarks','docs','.github','.claude-plugin','.codex-plugin','.agents','.cursor'}
+           '.gitignore','.gitattributes','plugin.json','mcp.json','.mcp.json',
+           '.agents/mcp_config.json','.agents/plugins/marketplace.json'}
+TOP_DIRS={'skills','scripts','tests','catalog','examples','benchmarks','docs','.github','.claude-plugin','.codex-plugin','.cursor'}
 SKIP_PARTS={'.git','.koala','__pycache__','.venv','venv','dist','node_modules','local-results'}
+RUNTIME_SUFFIXES={'.pyc','.pyo','.db','.sqlite','.sqlite3','.log'}
+SQLITE_SIDECARS=('-journal','-wal','-shm')
 
 def distribution_files(root: Path) -> list[Path]:
     result=[]
@@ -16,7 +19,8 @@ def distribution_files(root: Path) -> list[Path]:
         rel=p.relative_to(root)
         if rel.parts[0] not in TOP_DIRS and rel.as_posix() not in TOP_FILES:continue
         if any(x in SKIP_PARTS for x in rel.parts):continue
-        if p.name.startswith('.env') or p.name in {'.DS_Store','.koala-install.json'} or p.suffix in {'.pyc','.pyo','.db','.sqlite','.sqlite3','.log'}:continue
+        if p.name.startswith('.env') or p.name in {'.DS_Store','.koala-install.json'}:continue
+        if p.suffix.lower() in RUNTIME_SUFFIXES or p.name.lower().endswith(SQLITE_SIDECARS):continue
         if p.is_symlink():raise ValueError(f'Refusing symlink in release: {rel}')
         if p.is_file():result.append(p)
     return result

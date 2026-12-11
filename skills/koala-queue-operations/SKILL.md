@@ -1,6 +1,6 @@
 ---
 name: koala-queue-operations
-description: "Use when Koala writing appears stuck, an article ID was lost, a connection ended while generating, or duplicate jobs may have been queued."
+description: "Use to recover, inspect, or reconcile an existing KoalaWriter article job, especially after a timeout or disconnect. Check its queue state before considering another request."
 license: MIT
 ---
 
