@@ -4,13 +4,13 @@ from __future__ import annotations
 import argparse, hashlib, json, os, shutil, sys, tempfile
 from pathlib import Path
 
-VERSION='0.1.0'
+VERSION='0.1.1'
 OWNER='koala-mcp-skills'
 MANIFEST='.koala-install.json'
 TARGETS={'codex':'.agents/skills','claude-code':'.claude/skills',
          'gemini-cli':'.gemini/skills','antigravity':'.gemini/config/skills',
          'antigravity-app':'.gemini/antigravity/skills','codex-store':'.codex/skills',
-         'cursor':'.cursor/skills'}
+         'cursor':'.cursor/skills','opencode':'.config/opencode/skills'}
 HUBS=['codex','antigravity','antigravity-app','claude-code','codex-store']
 STARTER=['koala-core','koala-connect','koala-budget','koala-opportunity-research',
          'koala-content-decay','koala-content-plan','koala-editorial-qa','koala-queue-operations']

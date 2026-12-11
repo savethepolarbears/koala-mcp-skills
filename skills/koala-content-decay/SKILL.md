@@ -1,6 +1,6 @@
 ---
 name: koala-content-decay
-description: "Use when pages lose clicks or impressions, rankings stall, or a publisher asks what declined over a comparable reporting period."
+description: "Use when Google Search Console shows declining organic clicks, impressions, or rankings. Compare complete reporting periods, identify affected pages, and prioritize content refreshes."
 license: MIT
 ---
 

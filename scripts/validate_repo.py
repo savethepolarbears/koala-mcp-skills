@@ -63,7 +63,7 @@ def validate(root: Path=ROOT) -> dict:
         for path in root.rglob('*.json'):
             if not any(x in {'.git','.koala','__pycache__','dist'} for x in path.parts):json.loads(path.read_text())
         for manifest in ['plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json']:
-            m=json.loads((root/manifest).read_text());require(m.get('name')=='koala-mcp-skills' and m.get('version')=='0.1.0',f'Manifest identity/version: {manifest}')
+            m=json.loads((root/manifest).read_text());require(m.get('name')=='koala-mcp-skills' and m.get('version')=='0.1.1',f'Manifest identity/version: {manifest}')
             for key in ['skills','mcpServers']:
                 if key in m:
                     value=m[key];require(isinstance(value,str) and value.startswith('./') and (root/value).exists(),f'Manifest path invalid: {manifest}:{key}')

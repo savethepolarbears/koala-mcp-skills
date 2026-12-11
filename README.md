@@ -1,84 +1,70 @@
 # Koala MCP Skills
 
-**Go from “what should we do?” to one verified content action—not another unbounded agent loop.**
+Koala MCP Skills is an open-source Agent Skills pack for Koala AI MCP. Use its 26 skills in Claude Code, Codex, Antigravity, or OpenCode to diagnose content decay with Google Search Console, find internal-link opportunities, and recover existing KoalaWriter jobs.
 
-26 portable skills covering all 62 reviewed Koala MCP tools. Built for publishers, agencies, ecommerce teams and local businesses. Includes an optional, dependency-free Python helper for exact budget arithmetic, plan approvals, local duplicate prevention and execution receipts.
+This community project is independent of Koala AI. The included catalogue covers 62 tool definitions reviewed on October 1, 2026. Check live tools and account permissions before acting.
 
-**Community project. Not an official Koala AI product.** Version 0.1.0 targets the beta tool definitions reviewed on October 1, 2026. Live tool definitions and account permissions always take precedence.
+[Install by client](#install-by-client) · [Try the offline demo](#try-the-offline-demo) · [Browse all 26 skills](docs/SKILLS.md) · [Tool catalogue](docs/TOOLS.md) · [Releases](https://github.com/savethepolarbears/koala-mcp-skills/releases)
 
-[Choose a skill](docs/SKILLS.md) · [All 62 tools](docs/TOOLS.md) · [Install](docs/INSTALL.md) · [Safety](docs/SAFETY.md) · [Verification](docs/evidence/verification.md)
+## Install by client
 
-## Try it locally
-
-No account, network access or dependencies are needed for the offline checks. Python **3.10+** is required only for the helper, installer and tests; the skills themselves are Markdown.
+To preview the available skills from any directory with Node.js and npm installed:
 
 ```bash
-cd koala-mcp-skills
-python3 scripts/check.py
+npx skills add savethepolarbears/koala-mcp-skills --list
+```
+
+Start with one skill in an OpenCode project, for example:
+
+```bash
+npx skills add savethepolarbears/koala-mcp-skills --agent opencode --skill koala-content-decay --copy
+```
+
+For a global install with the repository's Python installer, clone the repo or extract a release and run the installer from that directory. Run without `--apply` to preview, then repeat with `--apply` to install. Use one installation method per host.
+
+| Client | Global skills installer | Plugin and MCP setup |
+|---|---|---|
+| Claude Code | `python3 scripts/install.py --agent claude-code` | [Claude Code plugin](docs/INSTALL.md#claude-code-plugin-path) |
+| Codex | `python3 scripts/install.py --agent codex` | [Codex marketplace](docs/INSTALL.md#codex--portable-plugin-path) |
+| Antigravity | `python3 scripts/install.py --agent antigravity` | [Antigravity setup](docs/INSTALL.md#google-antigravity--gemini-cli) |
+| OpenCode | `python3 scripts/install.py --agent opencode` | [OpenCode setup](docs/INSTALL.md#opencode) |
+
+The Python installer defaults to eight starter skills. Add `--profile all` for all 26. If it reports a foreign skill directory, verify the existing copy's owner and use the [conflict recovery instructions](docs/INSTALL.md#resolve-an-install-conflict).
+
+In Claude Code 2.1.275 or later, you can install the GitHub-hosted plugin from a Claude session:
+
+```text
+/plugin install koala-mcp-skills --marketplace savethepolarbears/koala-mcp-skills
+```
+
+Reuse an existing Koala MCP connection, or follow the [client connection guide](docs/INSTALL.md#connect-the-actual-mcp-server). Skill installation and Koala authorization are separate. Start with only the read permissions you need.
+
+## Try the offline demo
+
+From the cloned or extracted repository root, run:
+
+```bash
 python3 scripts/koala.py demo
+python3 scripts/check.py
 ```
 
-The demo uses synthetic data, makes zero network calls and spends no Koala credits or Writer words. It demonstrates a reserved read loop, receipts, duplicate blocking, a period comparison and an exact-intent duplicate check. It is not a live Koala or model-behavior test.
+The demo uses synthetic data to show a budgeted read loop, receipts, a period comparison, and duplicate prevention. It requires Python 3.10+ and makes zero network calls and spends zero Koala credits or Writer words.
 
-## Install globally
+## Example prompts
 
-Preview the default eight-skill starter profile:
-
-```bash
-python3 scripts/install.py --agent codex --agent claude-code
-```
-
-Install all 26 skills for Codex, Claude Code and Antigravity:
-
-```bash
-python3 scripts/install.py --agent codex --agent claude-code --agent antigravity --profile all --apply
-```
-
-Or install to all agent stores (Codex, Claude Code, Gemini CLI, Antigravity, and Cursor) at once:
-
-```bash
-python3 scripts/install.py --all-hubs --profile all --apply
-```
-
-The installer copies self-contained directories. It will not overwrite foreign or locally modified skills, change MCP settings, add hooks, fetch packages or collect credentials. Restart the host/session afterward. Use `--agent cursor` for Cursor or `--agent gemini-cli` for Gemini CLI. Pick `--profile research` or repeated `--skill` options for a smaller installation.
-
-An alternative for users already using the Vercel Skills CLI:
-
-```bash
-npx skills add . --global --agent codex claude-code --skill '*' --copy
-```
-
-This alternative can download the third-party CLI. Use one installation method per destination; its ownership/uninstall records are separate from this repository’s installer. No GitHub owner or repository URL is hard-coded, so the same layout works after you publish your fork.
-
-## Connect Koala separately
-
-Reuse an existing authenticated connection. Otherwise add the remote server in the client’s supported OAuth flow:
-
-```bash
-# Codex CLI
-codex mcp add koala-ai --url https://koala.sh/api/mcp
-codex mcp login koala-ai
-
-# Claude Code: run /mcp in a session to authorize after adding
-claude mcp add --transport http koala-ai --scope user https://koala.sh/api/mcp
-
-# Google Antigravity & Gemini CLI: configure via .agents/mcp_config.json
-# Cursor IDE: configure via .cursor/mcp.json (pre-configured)
-```
-
-Verify current CLI help and account eligibility. Begin with read permissions and only the research categories needed for your first task. Installation is not authorization to generate, edit, schedule or publish. The [installation guide](docs/INSTALL.md) covers plugin packages, client paths and beta eligibility differences.
-
-## Three useful first prompts
-
-**Recover value from existing pages**
+**[Diagnose content decay in Google Search Console](skills/koala-content-decay/SKILL.md)**
 
 > Use koala-content-decay for the brand I select. Compare two complete 28-day GSC periods, inspect the five largest meaningful declines, and propose refresh briefs. Read-only, at most 10 platform credits, no Writer words. Separate measured losses from hypotheses about why they happened.
 
-**Find topics without creating duplicates**
+**[Find topics without creating duplicates](skills/koala-opportunity-research/SKILL.md)**
 
 > Use koala-opportunity-research for example.com in the UK, English. Find five worthwhile topics, check existing coverage and scheduled work, and classify each as refresh, new candidate, investigate or skip. Maximum 8 platform credits. Do not generate or schedule anything.
 
-**Recover a dropped writing connection**
+**[Find internal-link opportunities](skills/koala-internal-links/SKILL.md)**
+
+> Use koala-internal-links to find pages that could link to the guide I select. Explain each link's relevance, suggest anchor text, and return recommendations without editing the site.
+
+**[Recover an existing KoalaWriter job](skills/koala-queue-operations/SKILL.md)**
 
 > Use koala-queue-operations to recover my existing article job. Reuse its article ID, or identify it from recent articles. Do not create a replacement. Return its observed state and the next safe action.
 

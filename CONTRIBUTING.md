@@ -21,7 +21,7 @@ python3 scripts/check.py
 python3 scripts/package.py --output /tmp/koala-mcp-skills.zip
 ```
 
-Review diff, generated paths and privacy before publishing. The package script includes only repository distribution directories/files and excludes runtime/caches. Do not place account data in distributable folders.
+Build public release assets from a clean export of the exact commit being released. Review the file list and both checksums before publishing. The package script includes only repository distribution directories/files and excludes runtime/caches. Do not place account data in distributable folders.
 
 ## Model/host evaluation
 
